@@ -37,11 +37,21 @@ visual comparison of historical monthly returns.
 - The return correlation is moderate, suggesting some diversification benefit
 - TSLA experienced larger single-month extremes (both gains and losses)
 
-## 5. How to Run Locally
+## 5. Project Structure
+
+| File | Description |
+|------|-------------|
+| `README.md` | Project documentation (problem, data, methods, findings) |
+| `app.py` | Streamlit application with sidebar, tabs, and all visualisations |
+| `notebook.ipynb` | Jupyter Notebook showing the step-by-step analytical workflow |
+| `requirements.txt` | Python dependencies |
+| `stock_data.csv` | Pre-processed monthly returns (AAPL & TSLA, 2020–2024) |
+
+## 6. How to Run Locally
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/YOUR_USERNAME/acc102-stock-analyzer.git
+git clone https://github.com/JunmanPang/acc102-stock-analyzer.git
 cd acc102-stock-analyzer
 
 # 2. Install dependencies
@@ -49,3 +59,11 @@ pip install -r requirements.txt
 
 # 3. Run the app
 streamlit run app.py
+Note: All data is included as stock_data.csv. No network connection or API key is required.
+
+7. Limitations & Next Steps
+
+· Currently limited to AAPL and TSLA. Other tickers can be added by updating the CSV.
+· Monthly returns are calculated from daily adjusted close prices; dividend adjustments are included but corporate actions may cause minor discrepancies.
+· The Sharpe ratio uses a simplified calculation (no risk-free rate subtracted).
+· Future improvements: add more tickers, incorporate benchmark comparison (e.g., S&P 500), deploy as a public Streamlit Cloud app, add rolling volatility and beta calculation.
